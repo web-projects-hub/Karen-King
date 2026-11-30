@@ -103,7 +103,7 @@ button,a,input{font:inherit}a{color:inherit;text-decoration:none}.topline{height
 <section class="stats"><div class="stat"><div class="stat-icon">♛</div><div><strong>KK</strong><small>هویت اختصاصی</small></div></div><div class="stat"><div class="stat-icon">✧</div><div><strong>∞</strong><small>ظرفیت توسعه</small></div></div><div class="stat"><div class="stat-icon">◈</div><div><strong>۰۱</strong><small>مرکز مدیریت</small></div></div><div class="stat"><div class="stat-icon">⌘</div><div><strong>۲۴/۷</strong><small>دسترسی به سایت</small></div></div></section>
 <section class="section" id="services"><div class="section-head"><div><div class="section-kicker">THE KINGDOM / 01</div><h2>مرکز امکانات</h2><div class="section-desc">مجموعه‌ای از بخش‌های آماده توسعه؛ هرکدام برای یک قابلیت مستقل.</div></div><a class="text-link" href="#workspace">رفتن به فضای اختصاصی ←</a></div><div class="grid" id="featureGrid">
 <div class="feature" onclick="openFeature('مدیریت حساب')" style="--glow:rgba(188,145,74,.2)"><div class="feature-top"><div class="feature-icon">♙</div><span class="soon">به‌زودی</span></div><h3>مدیریت حساب</h3><p>پروفایل، اطلاعات شخصی و تنظیمات حساب کاربری</p><span class="arrow">↙</span></div>
-<div class="feature" onclick="aiOpenPage()"><div class="feature-top"><div class="feature-icon">✧</div><span class="soon" style="color:#7be6b1;border-color:rgba(123,230,177,.4)">فعال</span></div><h3>هوش مصنوعی</h3><p>ابزارهای هوشمند، دستیارها و قابلیت‌های AI</p><span class="arrow">↙</span></div>
+<div class="feature" id="aiFeatureCard" onclick="aiOpenPage()"><div class="feature-top"><div class="feature-icon">✧</div><span class="soon" style="color:#7be6b1;border-color:rgba(123,230,177,.4)">فعال</span></div><h3>هوش مصنوعی</h3><p>ابزارهای هوشمند، دستیارها و قابلیت‌های AI</p><span class="arrow">↙</span></div>
 <div class="feature" onclick="openFeature('مدیریت پروژه‌ها')" style="--glow:rgba(70,218,220,.16)"><div class="feature-top"><div class="feature-icon">▧</div><span class="soon">به‌زودی</span></div><h3>مدیریت پروژه‌ها</h3><p>ساخت، دسته‌بندی و پیگیری پروژه‌های شخصی</p><span class="arrow">↙</span></div>
 <div class="feature" onclick="openFeature('کتابخانه فایل‌ها')"><div class="feature-top"><div class="feature-icon">▤</div><span class="soon">به‌زودی</span></div><h3>کتابخانه فایل‌ها</h3><p>فضای نگهداری، دسته‌بندی و دسترسی سریع</p><span class="arrow">↙</span></div>
 <div class="feature" onclick="openFeature('ابزارهای کاربردی')" style="--glow:rgba(220,86,192,.16)"><div class="feature-top"><div class="feature-icon">⌘</div><span class="soon">به‌زودی</span></div><h3>ابزارهای کاربردی</h3><p>مجموعه ابزارهای روزمره و ابزارهای حرفه‌ای</p><span class="arrow">↙</span></div>
@@ -253,7 +253,19 @@ function aiPersistChats(){try{localStorage.setItem(AI_CHATS_KEY,JSON.stringify(a
 
 function aiGetChat(id){for(var i=0;i<aiState.chats.length;i++){if(aiState.chats[i].id===id)return aiState.chats[i];}return null;}
 
-function aiOpenPage(){document.getElementById('aiPage').classList.add('show');document.body.style.overflow='hidden';aiRenderChatList();aiRenderMessages();}
+function aiOpenPage(){
+  try{
+    var page=document.getElementById('aiPage');
+    if(!page){showToast('صفحه هوش مصنوعی پیدا نشد');return;}
+    page.classList.add('show');
+    document.body.style.overflow='hidden';
+    aiRenderChatList();
+    aiRenderMessages();
+  }catch(err){
+    console.error('aiOpenPage error:',err);
+    showToast('خطا در باز کردن صفحه هوش مصنوعی: '+(err&&err.message?err.message:err));
+  }
+}
 function aiClosePage(){if(aiState.streaming)aiStop();document.getElementById('aiPage').classList.remove('show');document.body.style.overflow='';}
 function aiOpenSettings(){document.getElementById('aiBaseUrl').value=aiState.settings.baseUrl;document.getElementById('aiApiKey').value=aiState.settings.apiKey;document.getElementById('aiModel').value=aiState.settings.model;document.getElementById('aiSettings').classList.add('show');}
 function aiCloseSettings(){document.getElementById('aiSettings').classList.remove('show');}
@@ -472,6 +484,29 @@ document.getElementById('aiInput').addEventListener('input',function(){
 });
 document.getElementById('aiInput').addEventListener('keydown',function(e){
   if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();aiSend();}
+});
+
+/* ==== FIX: expose all AI functions on window and bind card click directly ==== */
+window.aiOpenPage=aiOpenPage;
+window.aiClosePage=aiClosePage;
+window.aiOpenSettings=aiOpenSettings;
+window.aiCloseSettings=aiCloseSettings;
+window.aiSaveSettings=aiSaveSettings;
+window.aiNewChat=aiNewChat;
+window.aiSelectChat=aiSelectChat;
+window.aiDeleteChat=aiDeleteChat;
+window.aiSend=aiSend;
+window.aiStop=aiStop;
+
+document.addEventListener('DOMContentLoaded',function(){
+  var card=document.getElementById('aiFeatureCard');
+  if(card){
+    card.addEventListener('click',function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      aiOpenPage();
+    });
+  }
 });
 
 aiLoad();

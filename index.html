@@ -109,7 +109,7 @@ body.ai-open .music{display:none !important}
 <section class="stats"><div class="stat"><div class="stat-icon">♛</div><div><strong>KK</strong><small>هویت اختصاصی</small></div></div><div class="stat"><div class="stat-icon">✧</div><div><strong>∞</strong><small>ظرفیت توسعه</small></div></div><div class="stat"><div class="stat-icon">◈</div><div><strong>۰۱</strong><small>مرکز مدیریت</small></div></div><div class="stat"><div class="stat-icon">⌘</div><div><strong>۲۴/۷</strong><small>دسترسی به سایت</small></div></div></section>
 <section class="section" id="services"><div class="section-head"><div><div class="section-kicker">THE KINGDOM / 01</div><h2>مرکز امکانات</h2><div class="section-desc">مجموعه‌ای از بخش‌های آماده توسعه؛ هرکدام برای یک قابلیت مستقل.</div></div><a class="text-link" href="#workspace">رفتن به فضای اختصاصی ←</a></div><div class="grid" id="featureGrid">
 <div class="feature" onclick="openFeature('مدیریت حساب')" style="--glow:rgba(188,145,74,.2)"><div class="feature-top"><div class="feature-icon">♙</div><span class="soon">به‌زودی</span></div><h3>مدیریت حساب</h3><p>پروفایل، اطلاعات شخصی و تنظیمات حساب کاربری</p><span class="arrow">↙</span></div>
-<div class="feature" id="aiFeatureCard" onclick="aiOpenPage()"><div class="feature-top"><div class="feature-icon">✧</div><span class="soon" style="color:#7be6b1;border-color:rgba(123,230,177,.4)">فعال</span></div><h3>هوش مصنوعی</h3><p>ابزارهای هوشمند، دستیارها و قابلیت‌های AI</p><span class="arrow">↙</span></div>
+<div class="feature" id="aiFeatureCard"><div class="feature-top"><div class="feature-icon">✧</div><span class="soon" style="color:#7be6b1;border-color:rgba(123,230,177,.4)">فعال</span></div><h3>هوش مصنوعی</h3><p>ابزارهای هوشمند، دستیارها و قابلیت‌های AI</p><span class="arrow">↙</span></div>
 <div class="feature" onclick="openFeature('مدیریت پروژه‌ها')" style="--glow:rgba(70,218,220,.16)"><div class="feature-top"><div class="feature-icon">▧</div><span class="soon">به‌زودی</span></div><h3>مدیریت پروژه‌ها</h3><p>ساخت، دسته‌بندی و پیگیری پروژه‌های شخصی</p><span class="arrow">↙</span></div>
 <div class="feature" onclick="openFeature('کتابخانه فایل‌ها')"><div class="feature-top"><div class="feature-icon">▤</div><span class="soon">به‌زودی</span></div><h3>کتابخانه فایل‌ها</h3><p>فضای نگهداری، دسته‌بندی و دسترسی سریع</p><span class="arrow">↙</span></div>
 <div class="feature" onclick="openFeature('ابزارهای کاربردی')" style="--glow:rgba(220,86,192,.16)"><div class="feature-top"><div class="feature-icon">⌘</div><span class="soon">به‌زودی</span></div><h3>ابزارهای کاربردی</h3><p>مجموعه ابزارهای روزمره و ابزارهای حرفه‌ای</p><span class="arrow">↙</span></div>
@@ -155,7 +155,7 @@ body.ai-open .music{display:none !important}
         <div id="aiChatList"></div>
       </aside>
       <section class="ai-chat-panel">
-        <div class="ai-messages" id="aiMessages">
+        <div class="ai-messages" id="aiMessages" aria-live="polite">
           <div class="ai-empty">
             <span class="big">♛</span>
             به Karen AI خوش آمدید.<br>
@@ -185,7 +185,7 @@ body.ai-open .music{display:none !important}
     <div class="ai-field">
       <label>API Key</label>
       <input id="aiApiKey" type="password" placeholder="کلید API خود را وارد کنید">
-      <small>این کلید فقط در مرورگر شما ذخیره می‌شود و به سرور دیگری ارسال نمی‌شود.</small>
+      <small>هشدار: این کلید در حافظه مرورگر (localStorage) ذخیره می‌شود و هنگام درخواست، مستقیماً به آدرس Base URL بالا ارسال می‌گردد. فقط در صورت اعتماد به سرویس، کلید را وارد کنید.</small>
     </div>
     <div class="ai-field">
       <label>نام مدل (اختیاری)</label>
@@ -249,11 +249,13 @@ const AI_STORE_KEY='kk_ai_settings_v1';
 const AI_CHATS_KEY='kk_ai_chats_v1';
 const AI_SYSTEM_PROMPT='اگر از تو پرسیده شد که نام هوش مصنوعی چیست یا تو کی هستی، باید پاسخ دهی: "من یک مدل زبانی هوش مصنوعی هستم که توسط KarenAI توسعه یافته‌ام. وظیفه من تولید متن و پاسخ به سوالات مختلفی است که کاربران ممکن است داشته باشند. می‌توانم در موضوعات مختلفی مانند تاریخ، علم، فناوری، ادبیات، هنر، سرگرمی و ... صحبت کنم و به سوالات شما پاسخ دهم. همچنین می‌توانم در نوشتن مقاله، داستان، یا هر نوع متنی کمک کنم. هدف من کمک به شما در کسب اطلاعات و حل مسائل است!" و در ادامه توضیحات دیگری درباره KarenAI ارائه بده.';
 
-let aiState={ settings:{baseUrl:AI_DEFAULT_BASE,apiKey:'',model:'gpt-4o-mini'}, chats:[], currentId:null, streaming:false, controller:null, previewTimer:null };
+let aiState={ settings:{baseUrl:AI_DEFAULT_BASE,apiKey:'',model:'gpt-4o-mini'}, chats:[], currentId:null, streaming:false, controller:null, previewTimer:null, abortRequested:false };
 
 function aiLoad(){
   try{var s=localStorage.getItem(AI_STORE_KEY);if(s){var o=JSON.parse(s);aiState.settings={baseUrl:o.baseUrl||AI_DEFAULT_BASE,apiKey:o.apiKey||'',model:o.model||'gpt-4o-mini'};}}catch(e){}
   try{var c=localStorage.getItem(AI_CHATS_KEY);if(c){aiState.chats=JSON.parse(c)||[];}}catch(e){aiState.chats=[];}
+  // P0-4: ست کردن currentId روی اولین چت بعد از reload
+  if(aiState.chats.length){ aiState.currentId = aiState.chats[0].id; }
 }
 function aiPersistSettings(){try{localStorage.setItem(AI_STORE_KEY,JSON.stringify(aiState.settings));}catch(e){}}
 function aiPersistChats(){try{localStorage.setItem(AI_CHATS_KEY,JSON.stringify(aiState.chats));}catch(e){}}
@@ -276,6 +278,7 @@ function aiOpenPage(){
   try{
     var page=document.getElementById('aiPage');
     if(!page){showToast('صفحه هوش مصنوعی پیدا نشد');return;}
+    if(page.classList.contains('show'))return; // P0-1: جلوگیری از اجرای دوباره
     aiLockBody();
     page.classList.add('show');
     aiRenderChatList();
@@ -288,7 +291,25 @@ function aiOpenPage(){
 function aiClosePage(){if(aiState.streaming)aiStop();document.getElementById('aiPage').classList.remove('show');aiUnlockBody();}
 function aiOpenSettings(){document.getElementById('aiBaseUrl').value=aiState.settings.baseUrl;document.getElementById('aiApiKey').value=aiState.settings.apiKey;document.getElementById('aiModel').value=aiState.settings.model;document.getElementById('aiSettings').classList.add('show');}
 function aiCloseSettings(){document.getElementById('aiSettings').classList.remove('show');}
-function aiSaveSettings(){var b=document.getElementById('aiBaseUrl').value.trim()||AI_DEFAULT_BASE;var k=document.getElementById('aiApiKey').value.trim();var m=document.getElementById('aiModel').value.trim()||'gpt-4o-mini';aiState.settings={baseUrl:b,apiKey:k,model:m};aiPersistSettings();aiCloseSettings();showToast('تنظیمات ذخیره شد');}
+
+// P1-8: اعتبارسنجی baseUrl
+function aiValidateBaseUrl(b){
+  try{
+    var u=new URL(b);
+    if(u.protocol!=='http:' && u.protocol!=='https:') return false;
+    return true;
+  }catch(e){ return false; }
+}
+
+function aiSaveSettings(){
+  var b=document.getElementById('aiBaseUrl').value.trim()||AI_DEFAULT_BASE;
+  var k=document.getElementById('aiApiKey').value.trim();
+  var m=document.getElementById('aiModel').value.trim()||'gpt-4o-mini';
+  // P1-8: چک اعتبار URL
+  if(!aiValidateBaseUrl(b)){ showToast('آدرس Base URL نامعتبر است. فقط http یا https مجاز است.'); return; }
+  aiState.settings={baseUrl:b,apiKey:k,model:m};
+  aiPersistSettings();aiCloseSettings();showToast('تنظیمات ذخیره شد');
+}
 
 function aiNewChat(){
   if(aiState.streaming)aiStop();
@@ -343,6 +364,8 @@ function aiRenderMessages(){
 }
 
 function aiCreateThinking(){
+  // P0-2: اگر درخواست لغو شده، thinking نساز
+  if(aiState.abortRequested) return null;
   var box=document.getElementById('aiMessages');
   var w=document.createElement('div');
   w.className='ai-msg assistant';
@@ -401,6 +424,7 @@ function aiSend(){
   aiPersistChats();
   input.value='';input.style.height='auto';
   aiRenderMessages();
+  aiState.abortRequested=false; // P0-2: ریست فلگ
   aiCreateThinking();
   aiState.streaming=true;
   document.getElementById('aiSendBtn').disabled=true;
@@ -409,6 +433,7 @@ function aiSend(){
 }
 
 function aiStop(){
+  aiState.abortRequested=true; // P0-2
   if(aiState.controller){try{aiState.controller.abort();}catch(e){}aiState.controller=null;}
   aiState.streaming=false;
   aiRemoveThinking();
@@ -436,12 +461,19 @@ async function aiCallAPI(chat){
     });
     if(!res.ok){
       var errTxt=await res.text();
+      // P1-7: پاک‌سازی کلید API از پیام خطا
+      if(aiState.settings.apiKey){ errTxt = errTxt.split(aiState.settings.apiKey).join('[REDACTED]'); }
       throw new Error('HTTP '+res.status+': '+errTxt.slice(0,200));
+    }
+    // P0-3: چک وجود چت
+    if(!aiGetChat(chat.id)){ try{aiState.controller.abort();}catch(e){} return; }
+    // P1-10: fallback برای stream
+    if(!res.body || typeof res.body.getReader!=='function'){
+      throw new Error('مرورگر شما از پاسخ استریم پشتیبانی نمی‌کند. لطفاً از مرورگر جدیدتر استفاده کنید.');
     }
     aiRemoveThinking();
     aiRenderMessages();
     var box=document.getElementById('aiMessages');
-    var idx=chat.messages.length-1;
     msgEl=box.lastElementChild;
     if(!msgEl||!msgEl.classList.contains('assistant')){
       msgEl=document.createElement('div');
@@ -457,6 +489,8 @@ async function aiCallAPI(chat){
     while(true){
       var r=await reader.read();
       if(r.done)break;
+      // P0-3: اگر چت حذف شده، متوقف شو
+      if(!aiGetChat(chat.id)){ try{reader.cancel();}catch(e){} break; }
       buf+=dec.decode(r.value,{stream:true});
       var parts=buf.split('\n');
       buf=parts.pop();
@@ -473,7 +507,7 @@ async function aiCallAPI(chat){
       }
     }
     msgEl.classList.remove('streaming');
-    aiPersistChats();
+    if(aiGetChat(chat.id)) aiPersistChats();
   }catch(err){
     aiRemoveThinking();
     if(err&&err.name==='AbortError'){
@@ -488,10 +522,11 @@ async function aiCallAPI(chat){
       else{assistantMsg.content+='\n[پاسخ ناقص]';}
     }
     if(msgEl){msgEl.classList.remove('streaming');if(assistantMsg.content)msgEl.textContent=assistantMsg.content;}
-    aiPersistChats();
+    if(aiGetChat(chat.id)) aiPersistChats();
   }finally{
     aiState.streaming=false;
     aiState.controller=null;
+    aiState.abortRequested=false; // P0-2: ریست
     document.getElementById('aiSendBtn').disabled=false;
     document.getElementById('aiStopBtn').style.display='none';
   }
@@ -501,8 +536,20 @@ document.getElementById('aiInput').addEventListener('input',function(){
   this.style.height='auto';
   this.style.height=Math.min(this.scrollHeight,140)+'px';
 });
+// P1-9: e.isComposing برای IME فارسی
 document.getElementById('aiInput').addEventListener('keydown',function(e){
-  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();aiSend();}
+  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();aiSend();}
+});
+
+// P1-11: Esc برای بستن مودال/صفحه
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+    var st=document.getElementById('aiSettings');
+    if(st && st.classList.contains('show')){ aiCloseSettings(); return; }
+    var pg=document.getElementById('aiPage');
+    if(pg && pg.classList.contains('show')){ aiClosePage(); return; }
+    if(modal && modal.classList.contains('show')){ closeModal(); return; }
+  }
 });
 
 /* ==== FIX: expose all AI functions on window and bind card click directly ==== */

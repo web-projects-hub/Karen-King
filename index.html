@@ -14,7 +14,7 @@ button,a,input{font:inherit}a{color:inherit;text-decoration:none}.topline{height
 .section{padding:30px 0 60px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.section-kicker{color:var(--gold);font-size:11px;letter-spacing:2px}.section h2{font-size:clamp(24px,3vw,35px);margin:7px 0 0}.section-desc{color:var(--muted);font-size:13px;margin-top:8px}.text-link{color:var(--gold);font-size:12px;white-space:nowrap}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.feature{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:20px;padding:21px;background:linear-gradient(145deg,rgba(30,22,46,.93),rgba(14,10,22,.95));min-height:177px;transition:.3s;cursor:pointer}.feature:before{content:"";position:absolute;width:130px;height:130px;border-radius:50%;background:var(--glow,rgba(145,86,255,.12));filter:blur(35px);left:-45px;bottom:-65px;transition:.3s}.feature:hover{transform:translateY(-5px);border-color:rgba(232,199,120,.45);box-shadow:0 18px 40px rgba(0,0,0,.25)}.feature:hover:before{transform:scale(1.5)}.feature-top{display:flex;align-items:center;justify-content:space-between}.feature-icon{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.055);display:grid;place-items:center;font-size:21px;color:var(--gold)}.soon{font-size:10px;color:#c8b4e4;border:1px solid rgba(173,137,220,.25);border-radius:20px;padding:5px 9px}.feature h3{margin:16px 0 5px;font-size:15px}.feature p{margin:0;color:#958aa6;font-size:11px;line-height:1.9}.feature .arrow{position:absolute;left:18px;bottom:17px;color:var(--gold);opacity:.7}
 .showcase{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.panel{border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(26,19,40,.95),rgba(13,10,20,.95));padding:25px;box-shadow:var(--shadow)}.panel h3{margin:0 0 8px}.panel p{color:var(--muted);font-size:12px;line-height:2}.shortcut-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.shortcut{padding:13px;border-radius:13px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.025);display:flex;align-items:center;gap:10px;font-size:12px;color:#d8cde4}.shortcut b{color:var(--gold);font-size:17px}.activity{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px;color:#c9bfd6}.activity:last-child{border:0}.activity span:last-child{color:#8c809d;font-size:10px}.banner{margin:15px 0 70px;padding:30px;border:1px solid rgba(232,199,120,.28);border-radius:24px;background:radial-gradient(ellipse at 85% 20%,rgba(133,74,208,.2),transparent 42%),linear-gradient(110deg,#1b1229,#100b18);display:flex;justify-content:space-between;align-items:center;gap:20px}.banner h2{margin:0 0 8px;font-size:24px}.banner p{margin:0;color:var(--muted);font-size:12px}.footer{border-top:1px solid var(--line);padding:28px 5%;color:#8e839e;font-size:11px}.footer-inner{max-width:1450px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer strong{color:var(--gold)}
 .music{position:fixed;z-index:60;bottom:22px;left:22px;display:flex;align-items:center;gap:10px;padding:9px 13px 9px 9px;border:1px solid rgba(232,199,120,.3);border-radius:40px;background:rgba(16,11,25,.92);backdrop-filter:blur(15px);box-shadow:0 12px 35px rgba(0,0,0,.35)}.music-btn{width:38px;height:38px;border:0;border-radius:50%;background:linear-gradient(135deg,#f0d58e,#a87936);color:#1b1020;cursor:pointer;font-size:15px}.music-label{font-size:10px;color:#d8c9a6}.music-label small{display:block;color:#93869f;margin-top:2px}.bars{display:flex;gap:2px;align-items:center;height:15px;margin-right:3px}.bars i{width:2px;height:5px;background:var(--gold);border-radius:4px}.playing .bars i{animation:bar .7s ease-in-out infinite alternate}.bars i:nth-child(2){animation-delay:.2s}.bars i:nth-child(3){animation-delay:.4s}.bars i:nth-child(4){animation-delay:.1s}@keyframes bar{to{height:15px}}
-.toast{position:fixed;z-index:100;bottom:90px;left:22px;max-width:300px;padding:13px 17px;border:1px solid var(--line);border-radius:13px;background:#1a1226;color:#f2e5c8;font-size:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:translateY(0)}.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);z-index:90;display:none;place-items:center;padding:20px}.modal.show{display:grid}.modal-card{max-width:420px;width:100%;padding:30px;border:1px solid rgba(232,199,120,.35);border-radius:22px;background:#151020;text-align:center}.modal-card .crown{font-size:40px;color:var(--gold)}.modal-card h3{margin:10px}.modal-card p{font-size:12px;line-height:2;color:var(--muted)}.modal-card button{margin-top:10px}
+.toast{position:fixed;z-index:100;bottom:90px;left:22px;max-width:300px;padding:13px 17px;border:1px solid var(--line);border-radius:13px;background:#1a1226;color:#f2e5c8;font-size:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:translateY(0)}
 @media(max-width:1000px){.navlinks{gap:12px}.grid{grid-template-columns:repeat(3,1fr)}.hero{gap:20px}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:760px){.nav{padding:12px 4%}.brand{min-width:0}.brand-mark{width:39px;height:39px}.brand-name{font-size:22px}.brand-name:before{top:-19px;font-size:17px}.navlinks{display:none;position:absolute;top:67px;right:4%;left:4%;padding:18px;border:1px solid var(--line);border-radius:17px;background:#100b19;flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.menu-btn{display:block}.nav-actions .gold-btn{display:none}.hero{padding:52px 0 25px;grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.hero-actions{justify-content:center}.hero-art{min-height:300px}.orb{width:240px}.orb-crown{font-size:78px}.tag-one{right:5%}.tag-three{left:2%}.stats{margin-bottom:40px;gap:9px}.stat{padding:13px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.feature{padding:15px;min-height:168px}.showcase{grid-template-columns:1fr}.banner{align-items:flex-start;flex-direction:column}.section-head{align-items:flex-start;flex-direction:column}}@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.feature h3{font-size:13px}.feature p{font-size:10px}.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:17px}}
 
 /* ==== AI PAGE STYLES (new) ==== */
@@ -101,6 +101,25 @@ button,a,input{font:inherit}a{color:inherit;text-decoration:none}.topline{height
 /* ==== BODY LOCK WHEN AI OPEN (new) ==== */
 body.ai-open{position:fixed !important;top:0 !important;left:0 !important;right:0 !important;width:100% !important;overflow:hidden !important}
 body.ai-open .music{display:none !important}
+
+/* ==== SOON PAGE STYLES (new - independent like AI) ==== */
+.soon-page{position:fixed;top:0;left:0;right:0;bottom:0;z-index:200;display:none;background:radial-gradient(ellipse at 15% 10%,rgba(232,199,120,.14),transparent 40%),radial-gradient(ellipse at 85% 20%,rgba(140,82,255,.22),transparent 45%),radial-gradient(ellipse at 50% 100%,rgba(85,230,237,.12),transparent 45%),#08060f;overflow-y:auto;overflow-x:hidden;width:100%;max-width:100%;height:100%;height:100vh;height:100dvh;font-family:'Vazirmatn',Tahoma,sans-serif;color:var(--text);-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;transform:translateZ(0);-webkit-transform:translateZ(0);will-change:transform}
+.soon-page.show{display:flex;flex-direction:column}
+.soon-page:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(232,199,120,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(232,199,120,.06) 1px,transparent 1px);background-size:44px 44px}
+.soon-header{position:sticky;top:0;z-index:5;background:rgba(8,6,15,.95);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid rgba(232,199,120,.25);padding:14px 5%}
+.soon-header-inner{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.soon-brand{display:flex;align-items:center;gap:12px}
+.soon-brand-mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;color:#0b0714;background:linear-gradient(135deg,#f7dfa0,#e8c778,#a87936);box-shadow:0 0 30px rgba(232,199,120,.45),0 0 60px rgba(140,82,255,.25);animation:aiGlow 3.5s ease-in-out infinite}
+.soon-brand-title{font-family:Georgia,serif;font-weight:900;font-size:20px;direction:ltr;color:var(--gold2);text-shadow:0 0 22px rgba(232,199,120,.4)}
+.soon-brand-sub{font-size:10px;color:#c9b8e8;letter-spacing:1px}
+.soon-main{max-width:900px;margin:auto;padding:40px 5% 80px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;z-index:2;flex:1}
+.soon-icon{font-size:80px;line-height:1;margin-bottom:20px;filter:drop-shadow(0 0 30px rgba(232,199,120,.5));animation:float 5s ease-in-out infinite}
+.soon-title{font-size:clamp(26px,4vw,42px);margin:0 0 14px;font-weight:900;background:linear-gradient(110deg,#fff0bd 10%,#d6a84f 40%,#a878ff 75%,#ed83d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.soon-desc{color:#b9adc9;font-size:14px;line-height:2.1;max-width:600px;margin:0 0 30px}
+.soon-badge{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(232,199,120,.35);background:rgba(232,199,120,.06);padding:9px 18px;border-radius:30px;color:var(--gold);font-size:12px;margin-bottom:28px}
+.soon-badge .dot{width:7px;height:7px;border-radius:50%;background:#7be6b1;box-shadow:0 0 12px #7be6b1}
+.soon-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+@media(max-width:600px){.soon-header-inner{flex-wrap:wrap}.soon-brand-title{font-size:18px}.soon-header{padding:12px 4%}.soon-main{padding:30px 4% 80px}.soon-icon{font-size:60px}}
 </style></head>
 <body><div class="topline"></div>
 <header class="header"><nav class="nav"><a class="brand" href="#home" aria-label="Karen King"><span class="brand-mark">♛</span><span class="brand-name">Karen King</span></a><div class="navlinks" id="navlinks"><a href="#home">خانه</a><a href="#services">بخش‌ها</a><a href="#workspace">فضای اختصاصی</a><a href="#updates">امکانات آینده</a><a href="#about">درباره</a></div><div class="nav-actions"><button class="icon-btn" id="searchBtn" title="جستجو">⌕</button><button class="gold-btn" onclick="goTo('services')">ورود به پنل</button><button class="menu-btn" id="menuBtn" aria-label="منو">☰</button></div></nav></header>
@@ -108,24 +127,49 @@ body.ai-open .music{display:none !important}
 <section class="hero"><div><div class="eyebrow"><span class="pulse"></span> فضای دیجیتال اختصاصی و سلطنتی</div><h1>به قلمرو <span>Karen King</span><br>خوش آمدید.</h1><p>یک فضای اختصاصی برای مدیریت ایده‌ها، ابزارها، پروژه‌ها و تجربه‌های دیجیتال. همه‌چیز با ظاهری مدرن، مینیمال و لوکس طراحی شده تا قدم‌به‌قدم به مرکز فرماندهی شخصی شما تبدیل شود.</p><div class="hero-actions"><button class="gold-btn" onclick="goTo('services')">کشف امکانات <span>←</span></button><button class="outline-btn" onclick="goTo('workspace')">مشاهده فضای اختصاصی</button></div></div><div class="hero-art"><div class="orb"><div class="orb-crown">♛</div></div><div class="orbit-tag tag-one">✦ نسخه اختصاصی</div><div class="orbit-tag tag-two">◆ طراحی لوکس</div><div class="orbit-tag tag-three">RGB EXPERIENCE</div></div></section>
 <section class="stats"><div class="stat"><div class="stat-icon">♛</div><div><strong>KK</strong><small>هویت اختصاصی</small></div></div><div class="stat"><div class="stat-icon">✧</div><div><strong>∞</strong><small>ظرفیت توسعه</small></div></div><div class="stat"><div class="stat-icon">◈</div><div><strong>۰۱</strong><small>مرکز مدیریت</small></div></div><div class="stat"><div class="stat-icon">⌘</div><div><strong>۲۴/۷</strong><small>دسترسی به سایت</small></div></div></section>
 <section class="section" id="services"><div class="section-head"><div><div class="section-kicker">THE KINGDOM / 01</div><h2>مرکز امکانات</h2><div class="section-desc">مجموعه‌ای از بخش‌های آماده توسعه؛ هرکدام برای یک قابلیت مستقل.</div></div><a class="text-link" href="#workspace">رفتن به فضای اختصاصی ←</a></div><div class="grid" id="featureGrid">
-<div class="feature" onclick="openFeature('مدیریت حساب')" style="--glow:rgba(188,145,74,.2)"><div class="feature-top"><div class="feature-icon">♙</div><span class="soon">به‌زودی</span></div><h3>مدیریت حساب</h3><p>پروفایل، اطلاعات شخصی و تنظیمات حساب کاربری</p><span class="arrow">↙</span></div>
+<div class="feature" onclick="openFeature('مدیریت حساب','♙')" style="--glow:rgba(188,145,74,.2)"><div class="feature-top"><div class="feature-icon">♙</div><span class="soon">به‌زودی</span></div><h3>مدیریت حساب</h3><p>پروفایل، اطلاعات شخصی و تنظیمات حساب کاربری</p><span class="arrow">↙</span></div>
 <div class="feature" id="aiFeatureCard"><div class="feature-top"><div class="feature-icon">✧</div><span class="soon" style="color:#7be6b1;border-color:rgba(123,230,177,.4)">فعال</span></div><h3>هوش مصنوعی</h3><p>ابزارهای هوشمند، دستیارها و قابلیت‌های AI</p><span class="arrow">↙</span></div>
-<div class="feature" onclick="openFeature('مدیریت پروژه‌ها')" style="--glow:rgba(70,218,220,.16)"><div class="feature-top"><div class="feature-icon">▧</div><span class="soon">به‌زودی</span></div><h3>مدیریت پروژه‌ها</h3><p>ساخت، دسته‌بندی و پیگیری پروژه‌های شخصی</p><span class="arrow">↙</span></div>
-<div class="feature" onclick="openFeature('کتابخانه فایل‌ها')"><div class="feature-top"><div class="feature-icon">▤</div><span class="soon">به‌زودی</span></div><h3>کتابخانه فایل‌ها</h3><p>فضای نگهداری، دسته‌بندی و دسترسی سریع</p><span class="arrow">↙</span></div>
-<div class="feature" onclick="openFeature('ابزارهای کاربردی')" style="--glow:rgba(220,86,192,.16)"><div class="feature-top"><div class="feature-icon">⌘</div><span class="soon">به‌زودی</span></div><h3>ابزارهای کاربردی</h3><p>مجموعه ابزارهای روزمره و ابزارهای حرفه‌ای</p><span class="arrow">↙</span></div>
-<div class="feature" onclick="openFeature('یادداشت‌ها')"><div class="feature-top"><div class="feature-icon">▧</div><span class="soon">به‌زودی</span></div><h3>یادداشت‌ها</h3><p>ثبت ایده‌ها، نوشته‌ها و اطلاعات مهم</p><span class="arrow">↙</span></div>
-<div class="feature" onclick="openFeature('تقویم و برنامه‌ریزی')" style="--glow:rgba(188,145,74,.18)"><div class="feature-top"><div class="feature-icon">▦</div><span class="soon">به‌زودی</span></div><h3>تقویم و برنامه‌ریزی</h3><p>برنامه روزانه، رویدادها و مدیریت زمان</p><span class="arrow">↙</span></div>
-<div class="feature" onclick="openFeature('گالری اختصاصی')"><div class="feature-top"><div class="feature-icon">▣</div><span class="soon">به‌زودی</span></div><h3>گالری اختصاصی</h3><p>مجموعه تصاویر، طرح‌ها و محتوای منتخب</p><span class="arrow">↙</span></div>
-<div class="feature" onclick="openFeature('رسانه و سرگرمی')"><div class="feature-top"><div class="feature-icon">▷</div><span class="soon">به‌زودی</span></div><h3>رسانه و سرگرمی</h3><p>دسترسی به بخش‌های صوتی و تصویری</p><span class="arrow">↙</span></div>
-<div class="feature" onclick="openFeature('امنیت و حریم خصوصی')" style="--glow:rgba(85,230,237,.15)"><div class="feature-top"><div class="feature-icon">◈</div><span class="soon">به‌زودی</span></div><h3>امنیت و حریم خصوصی</h3><p>کنترل دسترسی‌ها و گزینه‌های امنیتی</p><span class="arrow">↙</span></div>
-<div class="feature" onclick="openFeature('ارتباط با من')"><div class="feature-top"><div class="feature-icon">✉</div><span class="soon">به‌زودی</span></div><h3>ارتباط با من</h3><p>راه‌های ارتباطی، پیام‌ها و درخواست‌ها</p><span class="arrow">↙</span></div>
-<div class="feature" onclick="openFeature('تنظیمات پیشرفته')"><div class="feature-top"><div class="feature-icon">⚙</div><span class="soon">به‌زودی</span></div><h3>تنظیمات پیشرفته</h3><p>شخصی‌سازی تجربه و مدیریت ترجیحات</p><span class="arrow">↙</span></div>
+<div class="feature" onclick="openFeature('مدیریت پروژه‌ها','▧')" style="--glow:rgba(70,218,220,.16)"><div class="feature-top"><div class="feature-icon">▧</div><span class="soon">به‌زودی</span></div><h3>مدیریت پروژه‌ها</h3><p>ساخت، دسته‌بندی و پیگیری پروژه‌های شخصی</p><span class="arrow">↙</span></div>
+<div class="feature" onclick="openFeature('کتابخانه فایل‌ها','▤')"><div class="feature-top"><div class="feature-icon">▤</div><span class="soon">به‌زودی</span></div><h3>کتابخانه فایل‌ها</h3><p>فضای نگهداری، دسته‌بندی و دسترسی سریع</p><span class="arrow">↙</span></div>
+<div class="feature" onclick="openFeature('ابزارهای کاربردی','⌘')" style="--glow:rgba(220,86,192,.16)"><div class="feature-top"><div class="feature-icon">⌘</div><span class="soon">به‌زودی</span></div><h3>ابزارهای کاربردی</h3><p>مجموعه ابزارهای روزمره و ابزارهای حرفه‌ای</p><span class="arrow">↙</span></div>
+<div class="feature" onclick="openFeature('یادداشت‌ها','▧')"><div class="feature-top"><div class="feature-icon">▧</div><span class="soon">به‌زودی</span></div><h3>یادداشت‌ها</h3><p>ثبت ایده‌ها، نوشته‌ها و اطلاعات مهم</p><span class="arrow">↙</span></div>
+<div class="feature" onclick="openFeature('تقویم و برنامه‌ریزی','▦')" style="--glow:rgba(188,145,74,.18)"><div class="feature-top"><div class="feature-icon">▦</div><span class="soon">به‌زودی</span></div><h3>تقویم و برنامه‌ریزی</h3><p>برنامه روزانه، رویدادها و مدیریت زمان</p><span class="arrow">↙</span></div>
+<div class="feature" onclick="openFeature('گالری اختصاصی','▣')"><div class="feature-top"><div class="feature-icon">▣</div><span class="soon">به‌زودی</span></div><h3>گالری اختصاصی</h3><p>مجموعه تصاویر، طرح‌ها و محتوای منتخب</p><span class="arrow">↙</span></div>
+<div class="feature" onclick="openFeature('رسانه و سرگرمی','▷')"><div class="feature-top"><div class="feature-icon">▷</div><span class="soon">به‌زودی</span></div><h3>رسانه و سرگرمی</h3><p>دسترسی به بخش‌های صوتی و تصویری</p><span class="arrow">↙</span></div>
+<div class="feature" onclick="openFeature('امنیت و حریم خصوصی','◈')" style="--glow:rgba(85,230,237,.15)"><div class="feature-top"><div class="feature-icon">◈</div><span class="soon">به‌زودی</span></div><h3>امنیت و حریم خصوصی</h3><p>کنترل دسترسی‌ها و گزینه‌های امنیتی</p><span class="arrow">↙</span></div>
+<div class="feature" onclick="openFeature('ارتباط با من','✉')"><div class="feature-top"><div class="feature-icon">✉</div><span class="soon">به‌زودی</span></div><h3>ارتباط با من</h3><p>راه‌های ارتباطی، پیام‌ها و درخواست‌ها</p><span class="arrow">↙</span></div>
+<div class="feature" onclick="openFeature('تنظیمات پیشرفته','⚙')"><div class="feature-top"><div class="feature-icon">⚙</div><span class="soon">به‌زودی</span></div><h3>تنظیمات پیشرفته</h3><p>شخصی‌سازی تجربه و مدیریت ترجیحات</p><span class="arrow">↙</span></div>
 </div></section>
 <section class="section" id="workspace"><div class="section-head"><div><div class="section-kicker">PERSONAL COMMAND CENTER / 02</div><h2>فضای اختصاصی شما</h2><div class="section-desc">میان‌برها و دسترسی‌های اصلی در یک نگاه.</div></div></div><div class="showcase"><div class="panel"><h3>پنل فرماندهی</h3><p>این بخش برای جمع‌آوری مهم‌ترین ابزارها و قابلیت‌های آینده در نظر گرفته شده است. در نسخه‌های بعدی می‌توان هر میان‌بر را به یک صفحه یا ابزار واقعی متصل کرد.</p><div class="shortcut-list"><div class="shortcut"><b>✧</b> دستیار هوشمند</div><div class="shortcut"><b>▧</b> پروژه‌های من</div><div class="shortcut"><b>▤</b> فایل‌های ذخیره‌شده</div><div class="shortcut"><b>⚙</b> تنظیمات شخصی</div><div class="shortcut"><b>▦</b> برنامه‌ریزی</div><div class="shortcut"><b>◈</b> امنیت حساب</div></div></div><div class="panel" id="updates"><h3>مسیر توسعه Karen King</h3><p>ساختار سایت به‌گونه‌ای طراحی شده که بخش‌های تازه بدون به‌هم‌ریختن ظاهر اصلی به آن اضافه شوند.</p><div class="activity"><span>طراحی رابط کاربری لوکس</span><span>آماده</span></div><div class="activity"><span>ساختار چندبخشی و واکنش‌گرا</span><span>آماده</span></div><div class="activity"><span>بخش‌های قابل توسعه</span><span>آماده</span></div><div class="activity"><span>اتصال قابلیت‌های واقعی</span><span>مرحله بعد</span></div><div class="activity"><span>پنل مدیریت و حساب کاربری</span><span>مرحله بعد</span></div></div></div></section>
 <div class="banner" id="about"><div><h2>قلمرو خودت را بساز.</h2><p>Karen King؛ یک شروع لوکس برای مجموعه‌ای از امکانات بزرگ‌تر.</p></div><button class="gold-btn" onclick="goTo('services')">مشاهده همه بخش‌ها ←</button></div>
 </main><footer class="footer"><div class="footer-inner"><span><strong>Karen King</strong> &nbsp;|&nbsp; فضای دیجیتال اختصاصی</span><span>طراحی‌شده با جزئیات سلطنتی ✦</span><span>© 2026 Karen King</span></div></footer>
 <div class="music" id="musicWidget"><button class="music-btn" id="musicToggle" aria-label="پخش یا توقف موسیقی">▶</button><div class="music-label">موسیقی پس‌زمینه<small id="musicStatus">برای شروع موسیقی ، کلیک کنید.</small></div><div class="bars"><i></i><i></i><i></i><i></i></div></div><audio id="backgroundMusic" preload="auto" loop><source src="music.mp3" type="audio/mpeg"></audio>
-<div class="toast" id="toast"></div><div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-card"><div class="crown">♛</div><h3 id="modalTitle">این بخش به‌زودی فعال می‌شود</h3><p>ساختار این قسمت در Karen King آماده است. در مرحله توسعه می‌توان امکانات و ابزارهای موردنظر را به آن اضافه کرد.</p><button class="gold-btn" onclick="closeModal()">متوجه شدم</button></div></div>
+<div class="toast" id="toast"></div>
+
+<!-- ==== SOON PAGE (new - independent like AI) ==== -->
+<div class="soon-page" id="soonPage">
+  <div class="soon-header">
+    <div class="soon-header-inner">
+      <div class="soon-brand">
+        <div class="soon-brand-mark">♛</div>
+        <div>
+          <div class="soon-brand-title">Karen King</div>
+          <div class="soon-brand-sub">بخش در حال توسعه</div>
+        </div>
+      </div>
+      <button class="ai-btn close-btn" onclick="closeSoon()">بستن</button>
+    </div>
+  </div>
+  <div class="soon-main">
+    <div class="soon-icon" id="soonIcon">✧</div>
+    <h1 class="soon-title" id="soonTitle">به‌زودی فعال می‌شود</h1>
+    <div class="soon-badge"><span class="dot"></span> در حال ساخت</div>
+    <p class="soon-desc" id="soonDesc">ساختار این بخش در Karen King آماده است و در مرحله توسعه، امکانات و ابزارهای موردنظر به آن اضافه خواهد شد.</p>
+    <div class="soon-actions">
+      <button class="ai-btn gold" onclick="closeSoon()">بازگشت به خانه</button>
+    </div>
+  </div>
+</div>
 
 <!-- ==== AI PAGE (new) ==== -->
 <div class="ai-page" id="aiPage">
@@ -205,15 +249,29 @@ const musicWidget=document.getElementById('musicWidget');
 const musicStatus=document.getElementById('musicStatus');
 const musicToggle=document.getElementById('musicToggle');
 const toastEl=document.getElementById('toast');
-const modal=document.getElementById('modal');
-const modalTitle=document.getElementById('modalTitle');
 
 document.getElementById('menuBtn').addEventListener('click',function(){document.getElementById('navlinks').classList.toggle('open');});
 
 function goTo(id){var el=document.getElementById(id);if(el){el.scrollIntoView({behavior:'smooth'});}document.getElementById('navlinks').classList.remove('open');}
 
-function openFeature(name){modalTitle.textContent=name+' — به‌زودی فعال می‌شود';modal.classList.add('show');}
-function closeModal(){modal.classList.remove('show');}
+/* ==== SOON PAGE (new - independent like AI) ==== */
+let _soonScrollY=0;
+function openFeature(name,icon){
+  _soonScrollY=window.scrollY||document.documentElement.scrollTop||0;
+  document.body.style.top='-'+_soonScrollY+'px';
+  document.body.classList.add('ai-open');
+  document.getElementById('soonTitle').textContent=name+' — به‌زودی فعال می‌شود';
+  if(icon)document.getElementById('soonIcon').textContent=icon;
+  document.getElementById('soonPage').classList.add('show');
+}
+function closeSoon(){
+  document.getElementById('soonPage').classList.remove('show');
+  document.body.classList.remove('ai-open');
+  document.body.style.top='';
+  window.scrollTo(0,_soonScrollY);
+}
+window.openFeature=openFeature;
+window.closeSoon=closeSoon;
 
 function showToast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(showToast._t);showToast._t=setTimeout(function(){toastEl.classList.remove('show');},3000);}
 
@@ -254,7 +312,6 @@ let aiState={ settings:{baseUrl:AI_DEFAULT_BASE,apiKey:'',model:'gpt-4o-mini'}, 
 function aiLoad(){
   try{var s=localStorage.getItem(AI_STORE_KEY);if(s){var o=JSON.parse(s);aiState.settings={baseUrl:o.baseUrl||AI_DEFAULT_BASE,apiKey:o.apiKey||'',model:o.model||'gpt-4o-mini'};}}catch(e){}
   try{var c=localStorage.getItem(AI_CHATS_KEY);if(c){aiState.chats=JSON.parse(c)||[];}}catch(e){aiState.chats=[];}
-  // P0-4: ست کردن currentId روی اولین چت بعد از reload
   if(aiState.chats.length){ aiState.currentId = aiState.chats[0].id; }
 }
 function aiPersistSettings(){try{localStorage.setItem(AI_STORE_KEY,JSON.stringify(aiState.settings));}catch(e){}}
@@ -278,7 +335,7 @@ function aiOpenPage(){
   try{
     var page=document.getElementById('aiPage');
     if(!page){showToast('صفحه هوش مصنوعی پیدا نشد');return;}
-    if(page.classList.contains('show'))return; // P0-1: جلوگیری از اجرای دوباره
+    if(page.classList.contains('show'))return;
     aiLockBody();
     page.classList.add('show');
     aiRenderChatList();
@@ -292,7 +349,6 @@ function aiClosePage(){if(aiState.streaming)aiStop();document.getElementById('ai
 function aiOpenSettings(){document.getElementById('aiBaseUrl').value=aiState.settings.baseUrl;document.getElementById('aiApiKey').value=aiState.settings.apiKey;document.getElementById('aiModel').value=aiState.settings.model;document.getElementById('aiSettings').classList.add('show');}
 function aiCloseSettings(){document.getElementById('aiSettings').classList.remove('show');}
 
-// P1-8: اعتبارسنجی baseUrl
 function aiValidateBaseUrl(b){
   try{
     var u=new URL(b);
@@ -305,7 +361,6 @@ function aiSaveSettings(){
   var b=document.getElementById('aiBaseUrl').value.trim()||AI_DEFAULT_BASE;
   var k=document.getElementById('aiApiKey').value.trim();
   var m=document.getElementById('aiModel').value.trim()||'gpt-4o-mini';
-  // P1-8: چک اعتبار URL
   if(!aiValidateBaseUrl(b)){ showToast('آدرس Base URL نامعتبر است. فقط http یا https مجاز است.'); return; }
   aiState.settings={baseUrl:b,apiKey:k,model:m};
   aiPersistSettings();aiCloseSettings();showToast('تنظیمات ذخیره شد');
@@ -364,7 +419,6 @@ function aiRenderMessages(){
 }
 
 function aiCreateThinking(){
-  // P0-2: اگر درخواست لغو شده، thinking نساز
   if(aiState.abortRequested) return null;
   var box=document.getElementById('aiMessages');
   var w=document.createElement('div');
@@ -424,7 +478,7 @@ function aiSend(){
   aiPersistChats();
   input.value='';input.style.height='auto';
   aiRenderMessages();
-  aiState.abortRequested=false; // P0-2: ریست فلگ
+  aiState.abortRequested=false;
   aiCreateThinking();
   aiState.streaming=true;
   document.getElementById('aiSendBtn').disabled=true;
@@ -433,7 +487,7 @@ function aiSend(){
 }
 
 function aiStop(){
-  aiState.abortRequested=true; // P0-2
+  aiState.abortRequested=true;
   if(aiState.controller){try{aiState.controller.abort();}catch(e){}aiState.controller=null;}
   aiState.streaming=false;
   aiRemoveThinking();
@@ -461,13 +515,10 @@ async function aiCallAPI(chat){
     });
     if(!res.ok){
       var errTxt=await res.text();
-      // P1-7: پاک‌سازی کلید API از پیام خطا
       if(aiState.settings.apiKey){ errTxt = errTxt.split(aiState.settings.apiKey).join('[REDACTED]'); }
       throw new Error('HTTP '+res.status+': '+errTxt.slice(0,200));
     }
-    // P0-3: چک وجود چت
     if(!aiGetChat(chat.id)){ try{aiState.controller.abort();}catch(e){} return; }
-    // P1-10: fallback برای stream
     if(!res.body || typeof res.body.getReader!=='function'){
       throw new Error('مرورگر شما از پاسخ استریم پشتیبانی نمی‌کند. لطفاً از مرورگر جدیدتر استفاده کنید.');
     }
@@ -489,7 +540,6 @@ async function aiCallAPI(chat){
     while(true){
       var r=await reader.read();
       if(r.done)break;
-      // P0-3: اگر چت حذف شده، متوقف شو
       if(!aiGetChat(chat.id)){ try{reader.cancel();}catch(e){} break; }
       buf+=dec.decode(r.value,{stream:true});
       var parts=buf.split('\n');
@@ -526,7 +576,7 @@ async function aiCallAPI(chat){
   }finally{
     aiState.streaming=false;
     aiState.controller=null;
-    aiState.abortRequested=false; // P0-2: ریست
+    aiState.abortRequested=false;
     document.getElementById('aiSendBtn').disabled=false;
     document.getElementById('aiStopBtn').style.display='none';
   }
@@ -536,23 +586,23 @@ document.getElementById('aiInput').addEventListener('input',function(){
   this.style.height='auto';
   this.style.height=Math.min(this.scrollHeight,140)+'px';
 });
-// P1-9: e.isComposing برای IME فارسی
 document.getElementById('aiInput').addEventListener('keydown',function(e){
   if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();aiSend();}
 });
 
-// P1-11: Esc برای بستن مودال/صفحه
+// Esc: close settings, then soon page, then AI page
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape'){
     var st=document.getElementById('aiSettings');
     if(st && st.classList.contains('show')){ aiCloseSettings(); return; }
+    var sp=document.getElementById('soonPage');
+    if(sp && sp.classList.contains('show')){ closeSoon(); return; }
     var pg=document.getElementById('aiPage');
     if(pg && pg.classList.contains('show')){ aiClosePage(); return; }
-    if(modal && modal.classList.contains('show')){ closeModal(); return; }
   }
 });
 
-/* ==== FIX: expose all AI functions on window and bind card click directly ==== */
+/* ==== expose AI functions on window ==== */
 window.aiOpenPage=aiOpenPage;
 window.aiClosePage=aiClosePage;
 window.aiOpenSettings=aiOpenSettings;

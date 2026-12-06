@@ -264,12 +264,16 @@ function openFeature(name,icon){
   document.getElementById('soonTitle').textContent=name+' — به‌زودی فعال می‌شود';
   if(icon)document.getElementById('soonIcon').textContent=icon;
   document.getElementById('soonPage').classList.add('show');
+  history.pushState({kkPage:'soon'}, '', '#soon');
 }
-function closeSoon(){
+function closeSoon(viaBack){
   document.getElementById('soonPage').classList.remove('show');
   document.body.classList.remove('ai-open');
   document.body.style.top='';
   window.scrollTo(0,_soonScrollY);
+  if(!viaBack && history.state && history.state.kkPage==='soon'){
+    history.back();
+  }
 }
 window.openFeature=openFeature;
 window.closeSoon=closeSoon;
@@ -341,12 +345,13 @@ function aiOpenPage(){
     page.classList.add('show');
     aiRenderChatList();
     aiRenderMessages();
+    history.pushState({kkPage:'ai'}, '', '#ai');
   }catch(err){
     console.error('aiOpenPage error:',err);
     showToast('خطا در باز کردن صفحه هوش مصنوعی: '+(err&&err.message?err.message:err));
   }
 }
-function aiClosePage(){if(aiState.streaming)aiStop();document.getElementById('aiPage').classList.remove('show');aiUnlockBody();}
+function aiClosePage(viaBack){if(aiState.streaming)aiStop();document.getElementById('aiPage').classList.remove('show');aiUnlockBody();if(!viaBack && history.state && history.state.kkPage==='ai'){history.back();}}
 function aiOpenSettings(){document.getElementById('aiBaseUrl').value=aiState.settings.baseUrl;document.getElementById('aiApiKey').value=aiState.settings.apiKey;document.getElementById('aiModel').value=aiState.settings.model;document.getElementById('aiSettings').classList.add('show');}
 function aiCloseSettings(){document.getElementById('aiSettings').classList.remove('show');}
 
@@ -623,6 +628,20 @@ document.addEventListener('DOMContentLoaded',function(){
       e.stopPropagation();
       aiOpenPage();
     });
+  }
+});
+
+/* ==== BACK BUTTON HANDLER ==== */
+window.addEventListener('popstate', function(e){
+  var state = e.state && e.state.kkPage;
+  if(document.getElementById('aiPage').classList.contains('show') && state!=='ai'){
+    aiClosePage(true);
+  }
+  if(document.getElementById('soonPage').classList.contains('show') && state!=='soon'){
+    closeSoon(true);
+  }
+  if(state==='ai' && !document.getElementById('aiPage').classList.contains('show')){
+    aiOpenPage();
   }
 });
 

@@ -120,6 +120,10 @@ body.ai-open .music{display:none !important}
 .soon-badge .dot{width:7px;height:7px;border-radius:50%;background:#7be6b1;box-shadow:0 0 12px #7be6b1}
 .soon-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 @media(max-width:600px){.soon-header-inner{flex-wrap:wrap}.soon-brand-title{font-size:18px}.soon-header{padding:12px 4%}.soon-main{padding:30px 4% 80px}.soon-icon{font-size:60px}}
+
+/* ==== ANTI-COPY: disable text selection on main UI (inputs/messages remain selectable) ==== */
+body{ -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none; }
+input, textarea, .ai-input, .ai-msg, .ai-msg * { -webkit-user-select:text !important; -moz-user-select:text !important; -ms-user-select:text !important; user-select:text !important; }
 </style></head>
 <body><div class="topline"></div>
 <header class="header"><nav class="nav"><a class="brand" href="#home" aria-label="Karen King"><span class="brand-mark">♛</span><span class="brand-name">Karen King</span></a><div class="navlinks" id="navlinks"><a href="#home">خانه</a><a href="#services">بخش‌ها</a><a href="#workspace">فضای اختصاصی</a><a href="#updates">امکانات آینده</a><a href="#about">درباره</a></div><div class="nav-actions"><button class="icon-btn" id="searchBtn" title="جستجو">⌕</button><button class="gold-btn" onclick="goTo('services')">ورود به پنل</button><button class="menu-btn" id="menuBtn" aria-label="منو">☰</button></div></nav></header>
@@ -220,7 +224,7 @@ body.ai-open .music{display:none !important}
 <div class="ai-settings" id="aiSettings" onclick="if(event.target===this)aiCloseSettings()">
   <div class="ai-settings-card">
     <h3>تنظیمات پیشرفته</h3>
-    <p>برای استفاده از هوش مصنوعی، آدرس Base URL و کلید API خود را وارد کنید. تنظیمات در همین مرورگر ذخیره می‌شود.</p>
+    <p>برای استفاده از هوش مصنوعی، آدرس Base URL و کلید API خود را وارد کنید. کلید فقط در حافظه همین نشست نگه داشته می‌شود و ذخیره نمی‌شود.</p>
     <div class="ai-field">
       <label>Base URL</label>
       <input id="aiBaseUrl" type="text" placeholder="https://api.gapgpt.app/v1" value="https://api.gapgpt.app/v1">
@@ -229,7 +233,7 @@ body.ai-open .music{display:none !important}
     <div class="ai-field">
       <label>API Key</label>
       <input id="aiApiKey" type="password" placeholder="کلید API خود را وارد کنید">
-      <small>هشدار: این کلید در حافظه مرورگر (localStorage) ذخیره می‌شود و هنگام درخواست، مستقیماً به آدرس Base URL بالا ارسال می‌گردد. فقط در صورت اعتماد به سرویس، کلید را وارد کنید.</small>
+      <small>هشدار: کلید فقط در حافظه موقت همین تب نگه داشته می‌شود و در localStorage ذخیره نمی‌شود. با بستن/رفرش صفحه پاک می‌شود.</small>
     </div>
     <div class="ai-field">
       <label>نام مدل (اختیاری)</label>
@@ -249,6 +253,21 @@ const musicWidget=document.getElementById('musicWidget');
 const musicStatus=document.getElementById('musicStatus');
 const musicToggle=document.getElementById('musicToggle');
 const toastEl=document.getElementById('toast');
+
+/* ==== ANTI-COPY PROTECTION (new - visual unchanged) ==== */
+(function(){
+  document.addEventListener('contextmenu',function(e){e.preventDefault();});
+  document.addEventListener('keydown',function(e){
+    var k=(e.key||'').toLowerCase();
+    if(k==='f12'){e.preventDefault();return false;}
+    if(e.ctrlKey && e.shiftKey && (k==='i'||k==='j'||k==='c')){e.preventDefault();return false;}
+    if(e.ctrlKey && k==='u'){e.preventDefault();return false;}
+    if(e.ctrlKey && k==='s'){e.preventDefault();return false;}
+  });
+  document.addEventListener('copy',function(e){e.preventDefault();});
+  document.addEventListener('cut',function(e){e.preventDefault();});
+  document.addEventListener('dragstart',function(e){e.preventDefault();});
+})();
 
 document.getElementById('menuBtn').addEventListener('click',function(){document.getElementById('navlinks').classList.toggle('open');});
 
@@ -309,14 +328,38 @@ const AI_STORE_KEY='kk_ai_settings_v1';
 const AI_CHATS_KEY='kk_ai_chats_v1';
 const AI_SYSTEM_PROMPT='اگر از تو پرسیده شد که نام هوش مصنوعی چیست یا تو کی هستی، باید پاسخ دهی: "من یک مدل زبانی هوش مصنوعی هستم که توسط KarenAI توسعه یافته‌ام. وظیفه من تولید متن و پاسخ به سوالات مختلفی است که کاربران ممکن است داشته باشند. می‌توانم در موضوعات مختلفی مانند تاریخ، علم، فناوری، ادبیات، هنر، سرگرمی و ... صحبت کنم و به سوالات شما پاسخ دهم. همچنین می‌توانم در نوشتن مقاله، داستان، یا هر نوع متنی کمک کنم. هدف من کمک به شما در کسب اطلاعات و حل مسائل است!" و در ادامه توضیحات دیگری درباره KarenAI ارائه بده.';
 
+/* ==== SECURITY FIX: API key is no longer persisted to localStorage. ==== */
 let aiState={ settings:{baseUrl:AI_DEFAULT_BASE,apiKey:'',model:'gpt-4o-mini'}, chats:[], currentId:null, streaming:false, controller:null, previewTimer:null };
 
 function aiLoad(){
-  try{var s=localStorage.getItem(AI_STORE_KEY);if(s){var o=JSON.parse(s);aiState.settings={baseUrl:o.baseUrl||AI_DEFAULT_BASE,apiKey:o.apiKey||'',model:o.model||'gpt-4o-mini'};}}catch(e){}
+  // Load only non-sensitive settings (baseUrl, model) from localStorage; never load API key.
+  try{
+    var s=localStorage.getItem(AI_STORE_KEY);
+    if(s){
+      var o=JSON.parse(s);
+      aiState.settings.baseUrl=o.baseUrl||AI_DEFAULT_BASE;
+      aiState.settings.model=o.model||'gpt-4o-mini';
+      // intentionally do NOT load o.apiKey
+    }
+  }catch(e){}
+  // Clean up any previously stored API key from older versions
+  try{
+    var raw=localStorage.getItem(AI_STORE_KEY);
+    if(raw){
+      var obj=JSON.parse(raw);
+      if(obj && obj.apiKey!==undefined){
+        delete obj.apiKey;
+        localStorage.setItem(AI_STORE_KEY,JSON.stringify(obj));
+      }
+    }
+  }catch(e){}
   try{var c=localStorage.getItem(AI_CHATS_KEY);if(c){aiState.chats=JSON.parse(c)||[];}}catch(e){aiState.chats=[];}
   if(aiState.chats.length){ aiState.currentId = aiState.chats[0].id; }
 }
-function aiPersistSettings(){try{localStorage.setItem(AI_STORE_KEY,JSON.stringify(aiState.settings));}catch(e){}}
+function aiPersistSettings(){
+  // Persist only baseUrl and model; API key stays in memory only.
+  try{localStorage.setItem(AI_STORE_KEY,JSON.stringify({baseUrl:aiState.settings.baseUrl,model:aiState.settings.model}));}catch(e){}
+}
 function aiPersistChats(){try{localStorage.setItem(AI_CHATS_KEY,JSON.stringify(aiState.chats));}catch(e){}}
 
 function aiGetChat(id){for(var i=0;i<aiState.chats.length;i++){if(aiState.chats[i].id===id)return aiState.chats[i];}return null;}

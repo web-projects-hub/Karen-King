@@ -626,6 +626,17 @@ window.addEventListener('popstate', function(e){
   }
 });
 
+/* ==== DISABLE RIGHT CLICK AND F12 (new) ==== */
+document.addEventListener('contextmenu', function(e){
+  e.preventDefault();
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'F12' || e.keyCode === 123){
+    e.preventDefault();
+    return false;
+  }
+});
+
 aiLoad();
 </script>
 </body></html>

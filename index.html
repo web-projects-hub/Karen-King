@@ -257,6 +257,7 @@ function goTo(id){var el=document.getElementById(id);if(el){el.scrollIntoView({b
 /* ==== SOON PAGE (new - independent like AI) ==== */
 let _soonScrollY=0;
 function openFeature(name,icon){
+  if(document.getElementById('soonPage').classList.contains('show'))return;
   _soonScrollY=window.scrollY||document.documentElement.scrollTop||0;
   document.body.style.top='-'+_soonScrollY+'px';
   document.body.classList.add('ai-open');
@@ -571,7 +572,7 @@ async function aiCallAPI(chat){
       if(!assistantMsg.content){chat.messages.pop();}
       else{assistantMsg.content+='\n[پاسخ ناقص]';}
     }
-    if(msgEl){msgEl.classList.remove('streaming');if(assistantMsg.content)msgEl.textContent=assistantMsg.content;}
+    if(msgEl&&msgEl.classList){msgEl.classList.remove('streaming');if(assistantMsg.content)msgEl.textContent=assistantMsg.content;}
     if(aiGetChat(chat.id)) aiPersistChats();
   }finally{
     aiState.streaming=false;
@@ -615,23 +616,35 @@ document.addEventListener('DOMContentLoaded',function(){
 /* ==== BACK BUTTON HANDLER ==== */
 window.addEventListener('popstate', function(e){
   var state = e.state && e.state.kkPage;
-  if(document.getElementById('aiPage').classList.contains('show') && state!=='ai'){
+  var aiOpen = document.getElementById('aiPage').classList.contains('show');
+  var soonOpen = document.getElementById('soonPage').classList.contains('show');
+  if(aiOpen && state!=='ai'){
     aiClosePage(true);
   }
-  if(document.getElementById('soonPage').classList.contains('show') && state!=='soon'){
+  if(soonOpen && state!=='soon'){
     closeSoon(true);
   }
   if(state==='ai' && !document.getElementById('aiPage').classList.contains('show')){
-    aiOpenPage();
+    var page=document.getElementById('aiPage');
+    if(page && !page.classList.contains('show')){
+      aiLockBody();
+      page.classList.add('show');
+      aiRenderChatList();
+      aiRenderMessages();
+    }
   }
 });
 
-/* ==== DISABLE RIGHT CLICK AND F12 (new) ==== */
+/* ==== DISABLE RIGHT CLICK AND F12 ==== */
 document.addEventListener('contextmenu', function(e){
   e.preventDefault();
 });
 document.addEventListener('keydown', function(e){
   if(e.key === 'F12' || e.keyCode === 123){
+    e.preventDefault();
+    return false;
+  }
+  if(e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.keyCode === 73)){
     e.preventDefault();
     return false;
   }

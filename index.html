@@ -648,6 +648,14 @@ document.addEventListener('keydown', function(e){
     e.preventDefault();
     return false;
   }
+    if(e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.keyCode === 85)){
+    e.preventDefault();
+    return false;
+  }
+  if(e.ctrlKey && (e.key === 's' || e.key === 'S' || e.keyCode === 83)){
+    e.preventDefault();
+    return false;
+  }
 });
 
 aiLoad();

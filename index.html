@@ -52,7 +52,7 @@ button,a,input{font:inherit}a{color:inherit;text-decoration:none}.topline{height
 .ai-msg{max-width:82%;padding:12px 15px;border-radius:16px;font-size:13px;line-height:1.95;white-space:pre-wrap;word-break:break-word;animation:msgIn .3s ease}
 @keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .ai-msg.user{align-self:flex-end;background:linear-gradient(135deg,#b98b3d,#e8c778);color:#150d1f;border-bottom-left-radius:4px;font-weight:500}
-.ai-msg.assistant{align-self:flex-start;background:linear-gradient(160deg,rgba(140,82,255,.16),rgba(85,230,237,.1));border:1px solid rgba(232,199,120,.22);color:#efe6ff;border-bottom-right-radius:4px}
+.ai-msg.assistant{align-self:flex-start;background:linear-gradient(160deg,rgba(140,82,255,.16),rgba(85,230,237,.1));border:1px solid rgba(232,199,120,.22);color:#efe6ff;border-bottom-right-radius:4px;position:relative}
 .ai-msg.assistant:before{content:"♛ Karen AI";display:block;font-size:9px;color:var(--gold);letter-spacing:1.5px;margin-bottom:5px;opacity:.85}
 .ai-msg.system{align-self:center;background:transparent;color:#8a7fa0;font-size:11px;text-align:center;max-width:100%}
 .ai-msg.streaming:after{content:"▍";color:var(--gold);animation:blink 1s steps(2) infinite;margin-inline-start:2px}
@@ -120,6 +120,78 @@ body.ai-open .music{display:none !important}
 .soon-badge .dot{width:7px;height:7px;border-radius:50%;background:#7be6b1;box-shadow:0 0 12px #7be6b1}
 .soon-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 @media(max-width:600px){.soon-header-inner{flex-wrap:wrap}.soon-brand-title{font-size:18px}.soon-header{padding:12px 4%}.soon-main{padding:30px 4% 80px}.soon-icon{font-size:60px}}
+
+/* ==== NEW: Copy button for assistant messages ==== */
+.ai-msg.assistant .copy-btn {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(232, 199, 120, 0.3);
+  border-radius: 8px;
+  color: #e8c778;
+  cursor: pointer;
+  padding: 4px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease, background 0.2s;
+  z-index: 2;
+}
+.ai-msg.assistant:hover .copy-btn {
+  opacity: 1;
+}
+.ai-msg.assistant .copy-btn:hover {
+  background: rgba(232, 199, 120, 0.2);
+}
+.ai-msg.assistant .copy-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+.ai-msg.assistant .copy-btn.copied {
+  color: #7be6b1;
+  border-color: #7be6b1;
+}
+@media (hover: none) {
+  .ai-msg.assistant .copy-btn {
+    opacity: 1;
+  }
+}
+
+/* ==== FIX: AI Page full height on desktop (laptop/PC) ==== */
+@media (min-width: 901px) {
+  .ai-main {
+    padding: 22px 5% 14px; /* Reduce bottom padding to fit screen */
+    height: calc(100dvh - 73px); /* Height of header is ~73px */
+    max-height: calc(100dvh - 73px);
+    overflow: hidden; /* Hide overflow on main wrapper */
+    display: flex;
+  }
+  .ai-layout {
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+    width: 100%;
+  }
+  .ai-sidebar {
+    max-height: 100%;
+    height: 100%;
+    position: static; /* Prevent sticky behavior from messing with height */
+    overflow-y: auto;
+    border-radius: 20px;
+  }
+  .ai-chat-panel {
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+    border-radius: 20px;
+  }
+  .ai-messages {
+    padding: 20px;
+  }
+}
 </style></head>
 <body><div class="topline"></div>
 <header class="header"><nav class="nav"><a class="brand" href="#home" aria-label="Karen King"><span class="brand-mark">♛</span><span class="brand-name">Karen King</span></a><div class="navlinks" id="navlinks"><a href="#home">خانه</a><a href="#services">بخش‌ها</a><a href="#workspace">فضای اختصاصی</a><a href="#updates">امکانات آینده</a><a href="#about">درباره</a></div><div class="nav-actions"><button class="icon-btn" id="searchBtn" title="جستجو">⌕</button><button class="gold-btn" onclick="goTo('services')">ورود به پنل</button><button class="menu-btn" id="menuBtn" aria-label="منو">☰</button></div></nav></header>
@@ -417,6 +489,44 @@ function aiRenderMessages(){
     var d=document.createElement('div');
     d.className='ai-msg '+m.role;
     d.textContent=m.content;
+    
+    // Add copy button for assistant messages
+    if (m.role === 'assistant') {
+      var copyBtn = document.createElement('button');
+      copyBtn.className = 'copy-btn';
+      copyBtn.title = 'کپی متن';
+      copyBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>';
+      copyBtn.onclick = function(e) {
+        e.stopPropagation();
+        var textToCopy = m.content;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(textToCopy).then(function() {
+            showToast('متن کپی شد ✓');
+            copyBtn.classList.add('copied');
+            setTimeout(function() { copyBtn.classList.remove('copied'); }, 2000);
+          }).catch(function() {
+            showToast('خطا در کپی متن');
+          });
+        } else {
+          // Fallback for older browsers
+          var textarea = document.createElement('textarea');
+          textarea.value = textToCopy;
+          document.body.appendChild(textarea);
+          textarea.select();
+          try {
+            document.execCommand('copy');
+            showToast('متن کپی شد ✓');
+            copyBtn.classList.add('copied');
+            setTimeout(function() { copyBtn.classList.remove('copied'); }, 2000);
+          } catch (err) {
+            showToast('خطا در کپی متن');
+          }
+          document.body.removeChild(textarea);
+        }
+      };
+      d.appendChild(copyBtn);
+    }
+    
     box.appendChild(d);
   });
   box.scrollTop=box.scrollHeight;

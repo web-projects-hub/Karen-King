@@ -121,13 +121,13 @@ body.ai-open .music{display:none !important}
 .soon-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 @media(max-width:600px){.soon-header-inner{flex-wrap:wrap}.soon-brand-title{font-size:18px}.soon-header{padding:12px 4%}.soon-main{padding:30px 4% 80px}.soon-icon{font-size:60px}}
 
-/* ==== NEW: Copy button for assistant messages ==== */
+/* ==== NEW: Copy button for assistant messages (Updated to be always visible) ==== */
 .ai-msg.assistant .copy-btn {
   position: absolute;
   top: 8px;
   left: 8px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(232, 199, 120, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(232, 199, 120, 0.4);
   border-radius: 8px;
   color: #e8c778;
   cursor: pointer;
@@ -135,15 +135,12 @@ body.ai-open .music{display:none !important}
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0;
+  opacity: 1; /* Always visible */
   transition: opacity 0.2s ease, background 0.2s;
   z-index: 2;
 }
-.ai-msg.assistant:hover .copy-btn {
-  opacity: 1;
-}
 .ai-msg.assistant .copy-btn:hover {
-  background: rgba(232, 199, 120, 0.2);
+  background: rgba(232, 199, 120, 0.3);
 }
 .ai-msg.assistant .copy-btn svg {
   width: 14px;
@@ -154,19 +151,14 @@ body.ai-open .music{display:none !important}
   color: #7be6b1;
   border-color: #7be6b1;
 }
-@media (hover: none) {
-  .ai-msg.assistant .copy-btn {
-    opacity: 1;
-  }
-}
 
-/* ==== FIX: AI Page full height on desktop (laptop/PC) ==== */
+/* ==== FIX: AI Page full height on desktop (laptop/PC) & 3-dot Menu ==== */
 @media (min-width: 901px) {
   .ai-main {
-    padding: 22px 5% 14px; /* Reduce bottom padding to fit screen */
+    padding: 22px 5% 22px; /* Balanced padding */
     height: calc(100dvh - 73px); /* Height of header is ~73px */
     max-height: calc(100dvh - 73px);
-    overflow: hidden; /* Hide overflow on main wrapper */
+    overflow: hidden; 
     display: flex;
   }
   .ai-layout {
@@ -174,15 +166,12 @@ body.ai-open .music{display:none !important}
     max-height: 100%;
     min-height: 0;
     width: 100%;
-  }
-  .ai-sidebar {
-    max-height: 100%;
-    height: 100%;
-    position: static; /* Prevent sticky behavior from messing with height */
-    overflow-y: auto;
-    border-radius: 20px;
+    display: flex; /* Changed from grid to flex to center the panel */
+    justify-content: center;
   }
   .ai-chat-panel {
+    width: 100%;
+    max-width: 950px; /* Limit width for a nicer look */
     height: 100%;
     max-height: 100%;
     min-height: 0;
@@ -190,6 +179,64 @@ body.ai-open .music{display:none !important}
   }
   .ai-messages {
     padding: 20px;
+  }
+  /* Hide original sidebar on desktop */
+  .ai-sidebar {
+    display: none !important;
+  }
+  /* 3-Dot Button Style */
+  .ai-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid rgba(232,199,120,.35);
+    background: rgba(255,255,255,.03);
+    color: var(--gold2);
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+    transition: .22s;
+    margin-left: 10px;
+  }
+  .ai-menu-btn:hover {
+    background: rgba(232,199,120,.12);
+    border-color: rgba(232,199,120,.6);
+  }
+  /* Dropdown Menu for History */
+  .ai-dropdown-menu {
+    position: absolute;
+    top: 60px;
+    left: 5%;
+    width: 280px;
+    background: rgba(20, 16, 32, 0.98);
+    border: 1px solid rgba(232,199,120,.3);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.5);
+    z-index: 100;
+    display: none;
+    flex-direction: column;
+    backdrop-filter: blur(15px);
+  }
+  .ai-dropdown-menu.show {
+    display: flex;
+  }
+  .ai-dropdown-menu .ai-side-title {
+    margin-bottom: 12px;
+  }
+  .ai-dropdown-menu #aiChatList {
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 5px;
+  }
+  /* Hide the dropdown on mobile because sidebar is static */
+  @media (max-width: 900px) {
+    .ai-menu-btn, .ai-dropdown-menu {
+      display: none !important;
+    }
   }
 }
 </style></head>
@@ -255,20 +302,32 @@ body.ai-open .music{display:none !important}
         </div>
       </div>
       <div class="ai-header-actions">
+        <!-- 3-Dot Button for History Menu -->
+        <button class="ai-menu-btn" id="aiMenuBtn" onclick="aiToggleHistory()">⋮</button>
         <button class="ai-btn" onclick="aiNewChat()">گفتگوی جدید</button>
         <button class="ai-btn" onclick="aiOpenSettings()">تنظیمات پیشرفته</button>
         <button class="ai-btn close-btn" onclick="aiClosePage()">بستن</button>
       </div>
     </div>
   </div>
+  <!-- Dropdown Menu for History -->
+  <div class="ai-dropdown-menu" id="aiDropdownMenu">
+    <div class="ai-side-title">
+      <span>تاریخچه گفتگوها</span>
+      <button class="ai-btn" style="padding:5px 9px;font-size:11px" onclick="aiNewChat(); aiToggleHistory();">جدید</button>
+    </div>
+    <div id="aiChatList"></div>
+  </div>
+
   <div class="ai-main">
     <div class="ai-layout">
+      <!-- Original Sidebar (Hidden on Desktop via CSS, but used on mobile) -->
       <aside class="ai-sidebar">
         <div class="ai-side-title">
           <span>تاریخچه گفتگوها</span>
           <button class="ai-btn" style="padding:5px 9px;font-size:11px" onclick="aiNewChat()">جدید</button>
         </div>
-        <div id="aiChatList"></div>
+        <div id="aiChatListMobile"></div> <!-- Separate ID for mobile list to avoid conflict -->
       </aside>
       <section class="ai-chat-panel">
         <div class="ai-messages" id="aiMessages" aria-live="polite">
@@ -442,6 +501,22 @@ function aiSaveSettings(){
   aiPersistSettings();aiCloseSettings();showToast('تنظیمات ذخیره شد');
 }
 
+// Toggle History Dropdown
+function aiToggleHistory() {
+  var menu = document.getElementById('aiDropdownMenu');
+  if(menu) menu.classList.toggle('show');
+}
+
+// Close dropdown when clicking outside
+document.addEventListener('click', function(e) {
+  var menu = document.getElementById('aiDropdownMenu');
+  var btn = document.getElementById('aiMenuBtn');
+  if (menu && menu.classList.contains('show') && !menu.contains(e.target) && !btn.contains(e.target)) {
+    menu.classList.remove('show');
+  }
+});
+
+
 function aiNewChat(){
   if(aiState.streaming)aiStop();
   var id='c'+Date.now();
@@ -462,17 +537,25 @@ function aiDeleteChat(id,ev){
 }
 
 function aiRenderChatList(){
-  var el=document.getElementById('aiChatList');
-  if(!aiState.chats.length){el.innerHTML='<div class="ai-chat-empty">هنوز گفتگویی ندارید.<br>روی «جدید» بزنید.</div>';return;}
-  el.innerHTML='';
-  aiState.chats.forEach(function(c){
-    var d=document.createElement('div');
-    d.className='ai-chat-item'+(c.id===aiState.currentId?' active':'');
-    d.onclick=(function(id){return function(){aiSelectChat(id);};})(c.id);
-    d.innerHTML='<span class="ttl">'+aiEscape(c.title)+'</span><span class="del" title="حذف">✕</span>';
-    d.querySelector('.del').addEventListener('click',(function(id){return function(e){aiDeleteChat(id,e);};})(c.id));
-    el.appendChild(d);
-  });
+  // Render in both desktop dropdown and mobile sidebar
+  var elDesktop=document.getElementById('aiChatList');
+  var elMobile=document.getElementById('aiChatListMobile');
+  
+  var html = '';
+  if(!aiState.chats.length){
+    html = '<div class="ai-chat-empty">هنوز گفتگویی ندارید.<br>روی «جدید» بزنید.</div>';
+  } else {
+    aiState.chats.forEach(function(c){
+      var activeClass = c.id===aiState.currentId ? ' active' : '';
+      html += '<div class="ai-chat-item'+activeClass+'" onclick="aiSelectChat(\''+c.id+'\'); aiToggleHistory();">'+
+              '<span class="ttl">'+aiEscape(c.title)+'</span>'+
+              '<span class="del" title="حذف" onclick="aiDeleteChat(\''+c.id+'\',event)">✕</span>'+
+              '</div>';
+    });
+  }
+  
+  if(elDesktop) elDesktop.innerHTML = html;
+  if(elMobile) elMobile.innerHTML = html;
 }
 
 function aiEscape(s){return String(s).replace(/[&<>"']/g,function(m){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m];});}
@@ -707,6 +790,8 @@ document.addEventListener('keydown',function(e){
     if(st && st.classList.contains('show')){ aiCloseSettings(); return; }
     var sp=document.getElementById('soonPage');
     if(sp && sp.classList.contains('show')){ closeSoon(); return; }
+    var menu=document.getElementById('aiDropdownMenu');
+    if(menu && menu.classList.contains('show')){ menu.classList.remove('show'); return; }
     var pg=document.getElementById('aiPage');
     if(pg && pg.classList.contains('show')){ aiClosePage(); return; }
   }

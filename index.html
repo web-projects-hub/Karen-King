@@ -232,11 +232,73 @@ body.ai-open .music{display:none !important}
     overflow-y: auto;
     padding-right: 5px;
   }
-  /* Hide the dropdown on mobile because sidebar is static */
-  @media (max-width: 900px) {
-    .ai-menu-btn, .ai-dropdown-menu {
-      display: none !important;
-    }
+}
+
+/* ==== MOBILE AI FIX (new) ==== */
+@media (max-width: 900px) {
+  /* Hide 3-dot button and dropdown history on mobile */
+  .ai-menu-btn,
+  .ai-dropdown-menu {
+    display: none !important;
+  }
+  /* Fit AI page to viewport, remove extra scroll */
+  .ai-page {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+  }
+  .ai-main {
+    padding: 10px 4% 10px !important;
+    height: calc(100dvh - 73px) !important;
+    max-height: calc(100dvh - 73px) !important;
+    overflow: hidden !important;
+    display: flex !important;
+  }
+  .ai-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    min-height: 0 !important;
+    gap: 8px !important;
+  }
+  .ai-sidebar {
+    position: static !important;
+    max-height: 90px !important;
+    padding: 10px !important;
+    flex-shrink: 0 !important;
+    overflow-y: auto !important;
+  }
+  .ai-sidebar .ai-side-title {
+    font-size: 11px !important;
+    margin-bottom: 6px !important;
+  }
+  .ai-sidebar .ai-btn {
+    padding: 4px 8px !important;
+    font-size: 10px !important;
+  }
+  .ai-chat-item {
+    padding: 6px 9px !important;
+    font-size: 11px !important;
+    margin-bottom: 5px !important;
+  }
+  .ai-chat-panel {
+    flex: 1 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .ai-messages {
+    flex: 1 !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    padding: 12px !important;
+  }
+  .ai-composer {
+    flex-shrink: 0 !important;
+    padding: 10px !important;
   }
 }
 </style></head>
@@ -503,6 +565,8 @@ function aiSaveSettings(){
 
 // Toggle History Dropdown
 function aiToggleHistory() {
+  // Only works on desktop
+  if (window.innerWidth <= 900) return;
   var menu = document.getElementById('aiDropdownMenu');
   if(menu) menu.classList.toggle('show');
 }

@@ -241,64 +241,156 @@ body.ai-open .music{display:none !important}
   .ai-dropdown-menu {
     display: none !important;
   }
-  /* Fit AI page to viewport, remove extra scroll */
+  
+  /* AI page full viewport, allow internal scroll */
   .ai-page {
     height: 100dvh !important;
     max-height: 100dvh !important;
-    overflow: hidden !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain !important;
+    touch-action: pan-y !important;
   }
+  
+  /* Main AI container: stretch to full width, no side padding */
   .ai-main {
-    padding: 10px 4% 10px !important;
-    height: calc(100dvh - 73px) !important;
-    max-height: calc(100dvh - 73px) !important;
-    overflow: hidden !important;
-    display: flex !important;
+    padding: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: calc(100dvh - 73px) !important;
+    display: block !important;
+    overflow: visible !important;
+    width: 100% !important;
+    max-width: 100% !important;
   }
+  
+  /* Layout becomes a single column, full width, stretches */
   .ai-layout {
     display: flex !important;
     flex-direction: column !important;
-    height: 100% !important;
-    max-height: 100% !important;
-    min-height: 0 !important;
-    gap: 8px !important;
+    gap: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: calc(100dvh - 73px) !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
+  
+  /* Sidebar (history) full width, no side borders/radius, scrollable area */
   .ai-sidebar {
     position: static !important;
-    max-height: 90px !important;
-    padding: 10px !important;
+    max-height: 180px !important;
+    padding: 12px 4% !important;
     flex-shrink: 0 !important;
     overflow-y: auto !important;
+    border-radius: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    background: rgba(13, 10, 20, 0.98) !important;
+    margin: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
   }
+  
   .ai-sidebar .ai-side-title {
     font-size: 11px !important;
-    margin-bottom: 6px !important;
+    margin-bottom: 8px !important;
   }
   .ai-sidebar .ai-btn {
-    padding: 4px 8px !important;
-    font-size: 10px !important;
+    padding: 5px 10px !important;
+    font-size: 11px !important;
   }
   .ai-chat-item {
-    padding: 6px 9px !important;
-    font-size: 11px !important;
+    padding: 8px 12px !important;
+    font-size: 12px !important;
     margin-bottom: 5px !important;
   }
+  
+  /* Chat panel: full width, stretches, no border radius on edges */
   .ai-chat-panel {
-    flex: 1 !important;
-    min-height: 0 !important;
+    flex: 1 1 auto !important;
+    min-height: auto !important;
     height: auto !important;
     display: flex !important;
     flex-direction: column !important;
+    border-radius: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    background: rgba(13, 10, 20, 0.98) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow: visible !important;
   }
+  
+  /* Messages area: scrollable, fills space */
   .ai-messages {
-    flex: 1 !important;
-    max-height: none !important;
+    flex: 1 1 auto !important;
     min-height: 0 !important;
     overflow-y: auto !important;
-    padding: 12px !important;
+    padding: 16px 4% !important;
+    max-height: none !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    -webkit-overflow-scrolling: touch !important;
   }
+  
+  /* Composer: fixed at bottom of panel */
   .ai-composer {
     flex-shrink: 0 !important;
-    padding: 10px !important;
+    padding: 12px 4% !important;
+    background: rgba(8,6,15,.95) !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  
+  /* Adjust message width for full screen */
+  .ai-msg {
+    max-width: 88% !important;
+  }
+}
+
+/* ==== SMALL MOBILE FIX ==== */
+@media (max-width: 600px) {
+  .ai-header {
+    padding: 10px 4% !important;
+  }
+  .ai-header-inner {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  .ai-brand-name {
+    font-size: 18px !important;
+  }
+  .ai-brand-mark {
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 19px !important;
+  }
+  .ai-btn.close-btn {
+    padding: 10px 18px !important;
+    font-size: 13px !important;
+  }
+  .ai-sidebar {
+    max-height: 160px !important;
+    padding: 10px 4% !important;
+  }
+  .ai-messages {
+    padding: 12px 4% !important;
+  }
+  .ai-composer {
+    padding: 10px 4% !important;
+  }
+  .ai-input {
+    font-size: 12px !important;
+    padding: 10px 12px !important;
+  }
+  .ai-send {
+    width: 42px !important;
+    height: 42px !important;
+    font-size: 16px !important;
   }
 }
 </style></head>
